@@ -1,0 +1,95 @@
+<p>
+  It is now possible to center content of an dynamic size (horizontally and vertically) with the help of the magic of CSS3 transform. The same principle applies, but instead of using margin to offset your container, you can use&nbsp;
+  <code style="color: rgb(12, 13, 14); background-color: rgb(227, 230, 232);">
+    translateX(-50%)
+  </code>
+  . This doesn't work with the original margin trick because you don't know how much to offset it unless the width is fixed and you can't use relative values (like&nbsp;
+  <code style="color: rgb(12, 13, 14); background-color: rgb(227, 230, 232);">
+    50%
+  </code>
+  ) because it will be relative to the parent and not the element it's applied to.&nbsp;
+  <code style="color: rgb(12, 13, 14); background-color: rgb(227, 230, 232);">
+    transform
+  </code>
+  &nbsp;behaves differently. Its values are relative to the element they are applied to. Thus,&nbsp;
+  <code style="color: rgb(12, 13, 14); background-color: rgb(227, 230, 232);">
+    50%
+  </code>
+  &nbsp;for&nbsp;
+  <code style="color: rgb(12, 13, 14); background-color: rgb(227, 230, 232);">
+    transform
+  </code>
+  &nbsp;means half the width of the element, while&nbsp;
+  <code style="color: rgb(12, 13, 14); background-color: rgb(227, 230, 232);">
+    50%
+  </code>
+  &nbsp;for margin is half of the parent's width. This is an&nbsp;
+  <a href="http://caniuse.com/#feat=transforms2d" target="_blank" style="color: rgb(27, 117, 208);">
+    IE9+ solution
+  </a>
+</p>
+<p>
+  Using similar code to the original answer, I recreated the same scenario using completely dynamic width and height:
+</p>
+<pre class="ql-syntax" spellcheck="false">
+  .fixedContainer {
+  background-color:#ddd;
+  position: fixed;
+  padding: 2em;
+  left: 50%;
+  top: 0%;
+  transform: translateX(-50%);
+}
+</pre>
+<p>
+  If you want it to be centered, you can do that too:
+</p>
+<pre class="ql-syntax" spellcheck="false">
+  .fixedContainer {
+  background-color:#ddd;
+  position: fixed;
+  padding: 2em;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+</pre>
+<h3>
+  Demos:
+</h3>
+<p>
+  <a href="http://jsfiddle.net/b2jz1yvr/" target="_blank" style="color: rgb(27, 117, 208);">
+    jsFiddle: Centered horizontally only
+  </a>
+</p>
+<p>
+  <a href="http://jsfiddle.net/b2jz1yvr/1/" target="_blank" style="color: rgb(27, 117, 208);">
+    jsFiddle: Centered both horizontally and vertically
+  </a>
+</p>
+<p>
+  Original credit goes to user&nbsp;
+  <a href="https://stackoverflow.com/users/1387396/aaronk6" target="_blank" style="color: rgb(27, 117, 208);">
+    aaronk6
+  </a>
+  &nbsp;for pointing it out to me in&nbsp;
+  <a href="https://stackoverflow.com/a/28773941/854246" target="_blank" style="color: rgb(27, 117, 208);">
+    this answer
+  </a>
+</p>
+<h2>
+  Original answer (outdated)
+</h2>
+<p>
+  Short answer: no.
+</p>
+<p>
+  Long answer: The problem with using "fixed" positioning is that it takes the element&nbsp;
+  <strong>
+    out of flow
+  </strong>
+  . thus it can't be re-positioned relative to its parent because it's as if it didn't have one. If, however, the container is of a fixed, known width, you can use something like:
+</p>
+<p>
+  <br>
+</p>

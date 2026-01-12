@@ -3,9 +3,57 @@ const output = document.querySelector(".output");
 
 const icons = Quill.import('ui/icons');
 
-icons['code'] = 'code';
-icons['code-block'] = 'pre';
-icons['paragraph'] = 'P';
+// icons['code'] = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64" width="64" height="24">  <rect x="2" y="2" width="156" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>  <text x="80" y="44"        text-anchor="middle"        font-size="34"        font-family="monospace"        font-weight="700"        fill="currentColor">    CODE  </text></svg>';
+// icons['code-block'] = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64" width="48" height="24">  <rect x="2" y="2" width="116" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>  <text x="60" y="44"        text-anchor="middle"        font-size="36"        font-family="monospace"        font-weight="700"        fill="currentColor">    PRE  </text></svg>';
+// icons['paragraph'] = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24">  <rect x="2" y="2" width="60" height="60" rx="10"        fill="none" stroke="currentColor" stroke-width="4"/>  <text x="32" y="44"        text-anchor="middle"        font-size="40"        font-family="monospace"        font-weight="700"        fill="currentColor">    P  </text></svg>';
+
+icons['code'] = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24">
+  <g transform="translate(6,6)">
+    <rect x="0" y="0" width="52" height="52" rx="10"
+          fill="none" stroke="currentColor" stroke-width="4"/>
+    <text x="26" y="38"
+          text-anchor="middle"
+          font-size="22"
+          font-family="monospace"
+          font-weight="700"
+          fill="currentColor">CODE</text>
+  </g>
+</svg>
+`;
+
+icons['code-block'] = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64" width="48" height="24">
+  <g transform="translate(8,6)">
+    <rect x="0" y="0" width="104" height="52" rx="10"
+          fill="none" stroke="currentColor" stroke-width="4"/>
+    <text x="52" y="38"
+          text-anchor="middle"
+          font-size="34"
+          font-family="monospace"
+          font-weight="700"
+          fill="currentColor">PRE</text>
+  </g>
+</svg>
+`;
+icons['paragraph'] = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24">
+  <g transform="translate(6,6)">
+    <rect x="0" y="0" width="52" height="52" rx="10"
+          fill="none" stroke="currentColor" stroke-width="4"/>
+    <text x="26" y="38"
+          text-anchor="middle"
+          font-size="36"
+          font-family="monospace"
+          font-weight="700"
+          fill="currentColor">P</text>
+  </g>
+</svg>
+`;
+
+
+
+
 
 const toolbarOptions = [
   // font options
@@ -133,4 +181,4 @@ previewBtn.addEventListener("click", () => {
     previewBtn.textContent = 'Close Preview';
     isPreviewOpen = true;
   }
-});
+}); 
